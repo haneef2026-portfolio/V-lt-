@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>VØLTÉ | Premium Streetwear</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+
+    <div class="logo">ϟ</div>
+
+    <h1>VØLTÉ</h1>
+
+    <p>WEAR THE UNEXPECTED.</p>
+
+  </div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#about">About</a>
+    <a href="#branches">Branches</a>
+
+    <button onclick="openAccount()">
+      Account
+    </button>
+
+    <button onclick="openCart()">
+      Cart (<span id="count">0</span>)
+    </button>
+
+    <button onclick="openManager()">
+      Store Manager
+    </button>
+  </nav>
+</header>
+
+
+<!-- HOMEPAGE -->
+
+<section class="hero" id="home">
+
+  <div class="hero-content">
+
+    <span class="tag">
+      VØLTÉ • NEW COLLECTION
+    </span>
+
+    <h2>BEYOND ORDINARY.</h2>
+
+    <p>
+      Premium streetwear. Unmatched identity.
+    </p>
+
+    <a class="btn" href="#shop">
+      Explore Collection →
+    </a>
+
+  </div>
+
+</section>
+
+
+<!-- SHOP -->
+
+<section id="shop">
+
+  <h2>THE COLLECTION</h2>
+
+  <p>Build your look. Choose your style.</p>
+
+  <div class="filters">
+
+    <select id="category"
+      onchange="updateStyles(); render()">
+
+      <option value="All">All Categories</option>
+      <option>Trousers</option>
+      <option>Shirts</option>
+      <option>Hoodies</option>
+      <option>Jackets</option>
+      <option>Accessories</option>
+
+    </select>
+
+    <select id="style"
+      onchange="render()">
+    </select>
+
+    <select id="color"
+      onchange="render()">
+
+      <option value="All">All Colours</option>
+      <option>Black</option>
+      <option>Purple</option>
+      <option>White</option>
+      <option>Blue</option>
+      <option>Grey</option>
+      <option>Red</option>
+      <option>Green</option>
+      <option>Brown</option>
+      <option>Beige</option>
+      <option>Orange</option>
+
+    </select>
+
+    <select id="vibe"
+      onchange="render()">
+
+      <option value="All">All Styles</option>
+      <option>Normal</option>
+      <option>Streetwear</option>
+      <option>Crazy</option>
+      <option>Luxury</option>
+      <option>Vintage</option>
+
+    </select>
+
+    <select id="condition"
+      onchange="render()">
+
+      <option value="All">All Conditions</option>
+      <option>New</option>
+      <option>Vintage</option>
+      <option>Used</option>
+
+    </select>
+
+    <button onclick="resetFilters()">
+      Reset Filters
+    </button>
+
+  </div>
+
+  <input
+    id="search"
+    placeholder="Search clothing..."
+    oninput="render()"
+  >
+
+  <div id="products" class="products"></div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+  <h2>THE VØLTÉ STORY</h2>
+
+  <p>
+    Born in Nigeria, built for individuality.
+
+    VØLTÉ is a contemporary fashion brand
+    blending bold streetwear, timeless essentials
+    and premium design.
+
+    From everyday fits to statement pieces,
+    our collection gives everyone a way
+    to stand out.
+  </p>
+
+</section>
+
+
+<!-- BRANCHES -->
+
+<section id="branches">
+
+  <h2>OUR BRANCHES</h2>
+
+  <p>Discover our Nigerian locations.</p>
+
+  <div class="branches">
+
+    <article>
+      <h3>ABUJA</h3>
+      <p>Flagship Collection</p>
+    </article>
+
+    <article>
+      <h3>KANO</h3>
+      <p>Streetwear Collection</p>
+    </article>
+
+    <article>
+      <h3>KADUNA</h3>
+      <p>Urban Collection</p>
+    </article>
+
+  </div>
+
+</section>
+
+
+<!-- CUSTOMER REGISTRATION -->
+
+<dialog id="account">
+
+  <button class="close"
+    onclick="this.parentElement.close()">
+    ×
+  </button>
+
+  <h2>CUSTOMER ACCOUNT</h2>
+
+  <form id="register">
+
+    <label>Full Name</label>
+
+    <input id="customer"
+      placeholder="Enter your name"
+      required>
+
+    <label>Email Address</label>
+
+    <input id="email"
+      type="email"
+      placeholder="Enter your email"
+      required>
+
+    <label>Preferred Branch</label>
+
+    <select id="branch" required>
+
+      <option value="">Choose branch</option>
+      <option>Abuja</option>
+      <option>Kano</option>
+      <option>Kaduna</option>
+
+    </select>
+
+    <button type="submit">
+      Save Registration
+    </button>
+
+  </form>
+
+</dialog>
+
+
+<!-- SHOPPING CART -->
+
+<dialog id="cart">
+
+  <button class="close"
+    onclick="this.parentElement.close()">
+    ×
+  </button>
+
+  <h2>SHOPPING CART</h2>
+
+  <div id="cartItems"></div>
+
+  <h3 id="total">Total: ₦0</h3>
+
+  <button class="full"
+    onclick="checkout()">
+    Checkout
+  </button>
+
+</dialog>
+
+
+<!-- STORE MANAGER -->
+
+<dialog id="manager">
+
+  <button class="close"
+    onclick="this.parentElement.close()">
+    ×
+  </button>
+
+  <h2>STORE MANAGER</h2>
+
+  <p>Register products and manage prices.</p>
+
+  <form id="productForm">
+
+    <label>Product Name</label>
+
+    <input id="productName"
+      placeholder="Example: Purple Cargo"
+      required>
+
+    <label>Category</label>
+
+    <select id="productCategory"
+      onchange="managerStyles()">
+
+      <option>Trousers</option>
+      <option>Shirts</option>
+      <option>Hoodies</option>
+      <option>Jackets</option>
+      <option>Accessories</option>
+
+    </select>
+
+    <label>Clothing Type</label>
+
+    <select id="productStyle"></select>
+
+    <label>Colour</label>
+
+    <select id="productColor">
+
+      <option>Black</option>
+      <option>Purple</option>
+      <option>White</option>
+      <option>Blue</option>
+      <option>Grey</option>
+      <option>Red</option>
+      <option>Green</option>
+      <option>Brown</option>
+      <option>Beige</option>
+      <option>Orange</option>
+
+    </select>
+
+    <label>Fashion Style</label>
+
+    <select id="productVibe">
+
+      <option>Normal</option>
+      <option>Streetwear</option>
+      <option>Crazy</option>
+      <option>Luxury</option>
+      <option>Vintage</option>
+
+    </select>
+
+    <label>Condition</label>
+
+    <select id="productCondition">
+
+      <option>New</option>
+      <option>Vintage</option>
+      <option>Used</option>
+
+    </select>
+
+    <label>Price (₦)</label>
+
+    <input id="productPrice"
+      type="number"
+      min="1"
+      step="1"
+      placeholder="Enter price"
+      required>
+
+    <label>Product Image URL</label>
+
+    <input id="productImage"
+      type="url"
+      placeholder="https://example.com/image.jpg">
+
+    <button type="submit">
+      Register Product
+    </button>
+
+  </form>
+
+  <hr>
+
+  <h2>MANAGE PRICES</h2>
+
+  <div id="priceList"></div>
+
+</dialog>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="logo">ϟ</div>
+
+  <h2>VØLTÉ</h2>
+
+  <p>WEAR THE UNEXPECTED.</p>
+
+  <small>© 2026 VØLTÉ Streetwear</small>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
